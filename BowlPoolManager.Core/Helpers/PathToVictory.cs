@@ -46,7 +46,8 @@ namespace BowlPoolManager.Core.Helpers
     }
 
     /// <summary>
-    /// The default Path to Victory view, "Who can still win, and what has to happen" (Release 2 group E).
+    /// The Path to Victory "Who can still win, and what has to happen" view, the second tab after the full grid
+    /// (Release 2 group E).
     /// It only reads the simulator's output: contenders are the rows that can still finish top 3 (the same rule as
     /// the leaderboard's "out" marker), and each line lists the open picks where the entry differs from the leader
     /// (for the leader, from 2nd place). No scoring happens here.

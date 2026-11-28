@@ -123,7 +123,7 @@ If the go/no-go fails, production stays on Phase 1.1 for the bowl season, and Re
 
 ## Group E: Path to Victory, season admin, rules (ships if ready by the go/no-go; otherwise after the season)
 **Work:**
-1. Path to Victory: default view "Who can still win, and what has to happen"; the full grid stays one tap away. Draws only the simulator's output.
+1. Path to Victory: default view "Who can still win, and what has to happen"; the full grid stays one tap away. Draws only the simulator's output. (Owner decision 2026-11-28, after checking production: the page opens on the full grid, with "Who can win" as the second tab.)
 2. Admin season checklist page (create season, load games, link feed, set pool games, open pool, print blanks, key paper entries, mark payments), each step linking to its page.
 3. Admin dashboard shows only the current site's sport.
 4. Rules page (#34).
