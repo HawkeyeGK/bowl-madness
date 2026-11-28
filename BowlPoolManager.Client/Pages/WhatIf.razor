@@ -195,10 +195,10 @@
 </style>
 
 @*
-    Release 2 group E: the default view is "Who can still win, and what has to happen" (owner decisions 2026-11-28:
-    contenders are the entries that can still finish top 3, each with the open picks where it differs from the leader
-    ("can win" when its score plus those games' points reaches the leader's score; your own out entry is marked "You"),
-    three shown and the rest one tap away; the full grid is the second tab, ?view=grid). Both views draw only
+    Release 2 group E: the page opens on the full grid; the second tab, ?view=win, is "Who can still win, and what has
+    to happen" (owner decisions 2026-11-28: contenders are the entries that can still finish top 3, each with the open
+    picks where it differs from the leader ("can win" when its score plus those games' points reaches the leader's
+    score; your own out entry is marked "You"), three shown and the rest one tap away). Both views draw only
     BracketSimulator's output; the summary lines come from PathToVictory (Core). Only locked pools are listed
     (PathToVictory.ShowsPool), so no picks show before lock.
 *@
@@ -213,8 +213,8 @@
     {
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 my-3 no-print">
             <div class="bm-segmented" role="group" aria-label="View">
-                <button type="button" aria-pressed="@(ShowGrid ? "false" : "true")" @onclick="() => ShowViewAsync(false)">Who can win</button>
                 <button type="button" aria-pressed="@(ShowGrid ? "true" : "false")" @onclick="() => ShowViewAsync(true)">Full grid</button>
+                <button type="button" aria-pressed="@(ShowGrid ? "false" : "true")" @onclick="() => ShowViewAsync(false)">Who can win</button>
             </div>
 
             @if (ShowGrid)
@@ -659,18 +659,19 @@
         PoolSelection.Clear();
     }
 
-    // --- VIEW: "Who can win" (default) or the full grid (?view=grid) ---
+    // --- VIEW: the full grid (default) or "Who can win" (?view=win) ---
+    // Any other value, including ?view=grid from links made while "Who can win" was the default, opens the grid.
 
     [SupplyParameterFromQuery(Name = "view")]
     public string? QueryView { get; set; }
 
-    private bool ShowGrid => string.Equals(QueryView, "grid", StringComparison.OrdinalIgnoreCase);
+    private bool ShowGrid => !string.Equals(QueryView, "win", StringComparison.OrdinalIgnoreCase);
 
     // The address keeps the tab, so Back returns to the other one.
     private Task ShowViewAsync(bool grid)
     {
         if (grid != ShowGrid)
-            Nav.NavigateTo(Nav.GetUriWithQueryParameter("view", grid ? "grid" : null));
+            Nav.NavigateTo(Nav.GetUriWithQueryParameter("view", grid ? null : "win"));
         return Task.CompletedTask;
     }
 
