@@ -90,7 +90,8 @@
                                      Away="@TeamOf(game, false)"
                                      Home="@TeamOf(game, true)"
                                      Pick="@PickOf(game)"
-                                     Where="@WhereOf(game)" />
+                                     Television="@game.Television"
+                                     Location="@game.Location" />
                     </MudItem>
                 }
             </MudGrid>
@@ -267,11 +268,5 @@
         entry!.Picks!.TryGetValue(game.Id, out var pick);
         var line = PickLine.For(game, pick, null, eliminatedTeams);
         return new MatchupPick(line.Text, line.Outcome);
-    }
-
-    private static string? WhereOf(BowlGame game)
-    {
-        var text = string.Join(" · ", new[] { game.Television, game.Location }.Where(p => !string.IsNullOrWhiteSpace(p)));
-        return text.Length == 0 ? null : text;
     }
 }

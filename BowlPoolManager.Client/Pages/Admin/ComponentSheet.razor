@@ -166,11 +166,11 @@
                      Away="@(new MatchupTeam("USC", Sample("USC", "USC", "990000"), ApRank: 20))"
                      Home="@(new MatchupTeam("TCU", Sample("TCU", "TCU", "4D1979")))"
                      Pick="@(new MatchupPick("Sally picked TCU", PickOutcome.Pending))"
-                     Split="@(new PickSplitResult(Home: 7, Away: 5))" Where="ESPN · San Antonio, TX" />
+                     Split="@(new PickSplitResult(Home: 7, Away: 5))" Television="ESPN" Location="Alamodome, San Antonio, TX" />
         <MatchupCard BowlName="ReliaQuest Bowl" PointsText="1 pt" Status="MatchupStatus.Live" StatusText="Q3 · 4:12"
                      Away="@(new MatchupTeam("Iowa", Sample("IOWA", "Iowa", "000000"), ApRank: 22, Score: 24))"
                      Home="@(new MatchupTeam("Vanderbilt", Sample("VAN", "Vanderbilt", "866D4B"), Score: 17))"
-                     Where="ESPN · Tampa, FL" />
+                     Television="ESPN" Location="Raymond James Stadium, Tampa, FL" />
         <MatchupCard BowlName="Holiday Bowl" PointsText="1 pt" Status="MatchupStatus.Final" StatusText="Final"
                      Away="@(new MatchupTeam("Arizona", Sample("ARIZ", "Arizona", "CC0033"), Score: 31, Won: true))"
                      Home="@(new MatchupTeam("SMU", Sample("SMU", "SMU", "0033A0"), Score: 27))"

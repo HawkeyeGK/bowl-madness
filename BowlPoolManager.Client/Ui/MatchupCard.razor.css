@@ -1,10 +1,10 @@
 /* MatchupCard: its own styles, scoped to the component (the shared ui.css is not touched). Colors come from theme.css. */
-.bm-mc { background: var(--bm-surface); border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.2), 0 1px 1px rgba(0,0,0,.12); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; box-sizing: border-box; min-width: 0; }
+.bm-mc { background: var(--bm-surface); border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.2), 0 1px 1px rgba(0,0,0,.12); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; box-sizing: border-box; min-width: 0; height: 100%; }
 @media (min-width: 900px) { .bm-mc { padding: 14px 16px; } }
 
-.bm-mc-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.bm-mc-title { font-size: 15px; font-weight: 700; color: var(--bm-ink-2); min-width: 0; }
-.bm-mc-pts { font-weight: 400; color: var(--bm-muted); }
+.bm-mc-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2px 8px; }
+.bm-mc-title { font-size: 17px; font-weight: 700; color: var(--bm-ink-2); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bm-mc-pts { font-size: 14px; color: var(--bm-muted); text-align: right; min-width: 0; }
 .bm-mc-status { font-size: 14px; color: var(--bm-muted); white-space: nowrap; }
 .bm-mc-status--final { color: var(--bm-ink-2); font-weight: 700; }
 .bm-mc-status--live { font-weight: 700; color: #fff; background: var(--bm-red); border-radius: 4px; padding: 3px 8px; animation: bm-mc-pulse 2s infinite; }
@@ -32,4 +32,7 @@
 .bm-mc-bar-b { background: var(--bm-amber); }
 .bm-mc-split-text { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; color: var(--bm-muted); }
 
-.bm-mc-where { font-size: 14px; color: var(--bm-muted); }
+/* TV and location sit at the bottom so tiles stretched to a common height line up. */
+.bm-mc-foot { margin-top: auto; display: flex; flex-direction: column; gap: 2px; font-size: 14px; color: var(--bm-muted); min-width: 0; }
+.bm-mc-tv { white-space: nowrap; }
+.bm-mc-location { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
