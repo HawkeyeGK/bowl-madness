@@ -33,11 +33,22 @@
 .blank { flex: 1; align-self: stretch; border-bottom: 1px solid #000; display: flex; align-items: flex-end; justify-content: space-between; min-width: 0; }
 .written { font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
 
-.tree { flex: 0 0 2.6in; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: .2in; min-height: 0; }
+.tree { --gh: calc(2.6in - 17px); /* the games area: this height less the column heading (14px) and its 3px margin */ flex: 0 0 2.6in; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: .2in; min-height: 0; }
 .col { display: flex; flex-direction: column; min-height: 0; }
-.col h3 { margin: 0 0 3px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
-.col-games { flex: 1; display: flex; flex-direction: column; justify-content: space-around; gap: 3px; min-height: 0; }
-.po-card { border: 1px solid #000; padding: 1px 5px 2px; }
+.col h3 { margin: 0 0 3px; height: 14px; line-height: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+.col-games { flex: 1; display: flex; flex-direction: column; justify-content: space-around; min-height: 0; }
+.po-card { position: relative; border: 1px solid #000; padding: 1px 5px 2px; }
+/* Connectors are borders on pseudo-elements, not backgrounds: borders always print. Each card sends a stub into the gap
+   toward the next round; quarterfinals and semifinals also draw half of the vertical join to their partner, and the
+   next card, centred between the pair, takes the stub in. --gh is the height of a column's games area and --n its card
+   count, so a card's centre sits at --gh / --n from its neighbour's. First round to quarterfinal is one to one: no join.
+   The lines follow position, not the game links: they assume the 4-4-2-1 bracket, and games not yet linked sit last in a column. */
+.po-card::before, .po-card::after { content: ''; position: absolute; box-sizing: border-box; width: calc(.1in + 1px); pointer-events: none; }
+.col:not(:last-child) .po-card::after { top: 50%; right: calc(-.1in - 1px); border-top: 1px solid #000; }
+.col:not(:first-child) .po-card::before { top: 50%; left: calc(-.1in - 1px); border-top: 1px solid #000; }
+.col:not(:first-child) .po-card.final::before { left: calc(-.1in - 2px); }
+.col:nth-child(2) .po-card:nth-child(odd)::after, .col:nth-child(3) .po-card:nth-child(odd)::after { border-right: 1px solid #000; height: calc(var(--gh) / var(--n, 1) / 2 + 1px); }
+.col:nth-child(2) .po-card:nth-child(even)::after, .col:nth-child(3) .po-card:nth-child(even)::after { border-right: 1px solid #000; border-top: 0; border-bottom: 1px solid #000; top: auto; bottom: 50%; height: calc(var(--gh) / var(--n, 1) / 2 + 1px); }
 .po-card.final { border-width: 2px; }
 .po-card-top { display: flex; justify-content: space-between; gap: 4px; font-size: 10px; border-bottom: 1px solid #9a9a9a; padding-bottom: 1px; white-space: nowrap; }
 .po-card-top b { overflow: hidden; text-overflow: ellipsis; }

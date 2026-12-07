@@ -96,15 +96,15 @@ else
             <section class="tree" aria-label="Playoff">
                 <div class="col">
                     <h3>First round @RoundPoints(TournamentRound.Round1)</h3>
-                    <div class="col-games">@foreach (var g in columns.FirstRound) { @Card(g) }</div>
+                    <div class="col-games" style="--n: @Math.Max(1, columns.FirstRound.Count)">@foreach (var g in columns.FirstRound) { @Card(g) }</div>
                 </div>
                 <div class="col">
                     <h3>Quarterfinals @RoundPoints(TournamentRound.QuarterFinal)</h3>
-                    <div class="col-games">@foreach (var g in columns.Quarterfinals) { @Card(g) }</div>
+                    <div class="col-games" style="--n: @Math.Max(1, columns.Quarterfinals.Count)">@foreach (var g in columns.Quarterfinals) { @Card(g) }</div>
                 </div>
                 <div class="col">
                     <h3>Semifinals @RoundPoints(TournamentRound.SemiFinal)</h3>
-                    <div class="col-games">@foreach (var g in columns.SemiFinals) { @Card(g) }</div>
+                    <div class="col-games" style="--n: @Math.Max(1, columns.SemiFinals.Count)">@foreach (var g in columns.SemiFinals) { @Card(g) }</div>
                 </div>
                 <div class="col">
                     <h3>National championship @RoundPoints(TournamentRound.Championship)</h3>
