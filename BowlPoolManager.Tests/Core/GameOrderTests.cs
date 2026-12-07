@@ -5,8 +5,8 @@ using BowlPoolManager.Core.Helpers;
 namespace BowlPoolManager.Tests.Core
 {
     /// <summary>
-    /// The one order for a pool's games, used by fast paper entry and the printed blank entry form. It matches My Picks
-    /// and Entry Details: regular bowls by kickoff, then playoff games by kickoff.
+    /// The one order for a pool's games on My Picks and Entry Details: regular bowls by kickoff, then playoff games by
+    /// kickoff. ForPaperForm is the printed form's order, which fast paper entry follows: the playoff reads as a bracket.
     /// </summary>
     public class GameOrderTests
     {
@@ -20,6 +20,30 @@ namespace BowlPoolManager.Tests.Core
         };
 
         private static List<string> Ids(IEnumerable<BowlGame> games) => games.Select(g => g.Id).ToList();
+
+        [Fact]
+        public void ForPaperForm_ShouldReadThePlayoffAsABracket_WhenFeedersKickOffInADifferentOrder()
+        {
+            var ch = Game("ch", 30, playoff: true, round: TournamentRound.Championship);
+            var sf = Game("sf", 29, playoff: true, round: TournamentRound.SemiFinal); sf.NextGameId = "ch";
+            var qf1 = Game("qf1", 25, playoff: true, round: TournamentRound.QuarterFinal); qf1.NextGameId = "sf";
+            var qf2 = Game("qf2", 26, playoff: true, round: TournamentRound.QuarterFinal); qf2.NextGameId = "sf";
+            var r1a = Game("r1a", 20, 18, playoff: true, round: TournamentRound.Round1); r1a.NextGameId = "qf2";
+            var r1b = Game("r1b", 21, playoff: true, round: TournamentRound.Round1); r1b.NextGameId = "qf1";
+            var bowl = Game("bowl", 22);
+
+            Ids(GameOrder.ForPaperForm(new[] { ch, sf, qf2, qf1, r1a, r1b, bowl }))
+                .Should().Equal("bowl", "r1b", "r1a", "qf1", "qf2", "sf", "ch");
+        }
+
+        [Fact]
+        public void ForPaperForm_ShouldPutUnroundedPlayoffGamesLast_WhenTheyBelongToNoRound()
+        {
+            var odd = Game("odd", 10, playoff: true);
+            var bowl = Game("bowl", 15);
+
+            Ids(GameOrder.ForPaperForm(new[] { odd, bowl })).Should().Equal("bowl", "odd");
+        }
 
         [Fact]
         public void ForEntry_ShouldOrderRegularBowlsByKickoff_WhenThereIsNoPlayoff()

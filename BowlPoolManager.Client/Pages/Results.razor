@@ -264,7 +264,8 @@
                                      Home="@TeamOf(game, true)"
                                      Pick="@PickOf(game)"
                                      Split="@PickSplit.ForGame(game, poolEntries, pickLocked)"
-                                     Where="@WhereOf(game)" />
+                                     Television="@game.Television"
+                                     Location="@game.Location" />
                     </MudItem>
                 }
             </MudGrid>
@@ -304,13 +305,6 @@
         pickEntry.Picks.TryGetValue(game.Id, out var pick);
         var line = PickLine.For(game, pick, pickEntry.PlayerName);
         return new MatchupPick(line.Text, line.Outcome);
-    }
-
-    private static string? WhereOf(BowlGame game)
-    {
-        var parts = new[] { game.Television, game.Location }.Where(p => !string.IsNullOrWhiteSpace(p));
-        var text = string.Join(" · ", parts);
-        return text.Length == 0 ? null : text;
     }
 
     public void Dispose()
