@@ -1,8 +1,12 @@
 @* One game: both teams with logo, AP rank, seed and score, live status, points at stake, an optional line about one entry's pick, and an optional pool split bar. Used by Scores and Entry details. *@
 <article class="bm-mc" aria-label="@BowlName">
+    <div class="bm-mc-title" title="@BowlName">@BowlName</div>
     <div class="bm-mc-head">
-        <div class="bm-mc-title">@BowlName@if (!string.IsNullOrEmpty(PointsText)) {<span class="bm-mc-pts"> · @PointsText</span>}</div>
         <div class="@StatusClass">@StatusDisplay</div>
+        @if (!string.IsNullOrEmpty(PointsText))
+        {
+            <div class="bm-mc-pts">@PointsText</div>
+        }
     </div>
 
     @TeamRow(Away)
@@ -24,9 +28,18 @@
         </div>
     }
 
-    @if (!string.IsNullOrEmpty(Where))
+    @if (!string.IsNullOrWhiteSpace(Television) || !string.IsNullOrWhiteSpace(Location))
     {
-        <div class="bm-mc-where">@Where</div>
+        <div class="bm-mc-foot">
+            @if (!string.IsNullOrWhiteSpace(Television))
+            {
+                <div class="bm-mc-tv">@Television</div>
+            }
+            @if (!string.IsNullOrWhiteSpace(Location))
+            {
+                <div class="bm-mc-location" title="@Location">@Location</div>
+            }
+        </div>
     }
 </article>
 
@@ -46,8 +59,10 @@
     [Parameter] public MatchupPick? Pick { get; set; }
     /// <summary>How the pool split its picks (only after lock); leave empty to draw nothing.</summary>
     [Parameter] public BowlPoolManager.Core.Helpers.PickSplitResult? Split { get; set; }
-    /// <summary>Network and place, for example "ESPN · Tampa, FL".</summary>
-    [Parameter] public string? Where { get; set; }
+    /// <summary>The TV network, for example "ESPN"; leave empty to draw no line.</summary>
+    [Parameter] public string? Television { get; set; }
+    /// <summary>The stadium and place, for example "Raymond James Stadium, Tampa, FL"; one line, cut with an ellipsis. Leave empty to draw no line.</summary>
+    [Parameter] public string? Location { get; set; }
 
     private string StatusDisplay => Status == MatchupStatus.Live ? "LIVE · " + StatusText : StatusText ?? "";
 
