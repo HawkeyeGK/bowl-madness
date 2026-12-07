@@ -9,7 +9,7 @@
 .sheet-head { display: flex; justify-content: space-between; align-items: flex-end; gap: .2in; border-bottom: 3px solid #000; padding-bottom: 4px; flex: 0 0 auto; }
 .sheet-head h1 { margin: 0; font-family: var(--bm-font-head, 'Arial Narrow', sans-serif); font-size: 28px; font-weight: 700; line-height: 1; text-transform: uppercase; }
 .sheet-head .sub { font-size: 13px; margin-top: 2px; }
-.sheet-head .points { font-size: 12px; text-align: right; max-width: 2.6in; }
+.sheet-head .points { font-size: 12px; text-align: right; white-space: nowrap; flex: none; }
 
 .fill-ins { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .25in; font-size: 14px; flex: 0 0 auto; }
 .fill { border-bottom: 1px solid #000; padding-bottom: 1px; min-height: 18px; white-space: nowrap; overflow: hidden; }
@@ -31,10 +31,9 @@
 /* A picked box is filled with its own border: browsers leave backgrounds out of printouts by default, borders always print. */
 .box.on { border-width: .4em; }
 .blank { flex: 1; align-self: stretch; border-bottom: 1px solid #000; display: flex; align-items: flex-end; justify-content: space-between; min-width: 0; }
-.blank small { font-size: 9px; color: #555; margin-left: auto; white-space: nowrap; }
 .written { font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
 
-.tree { flex: 0 0 2.5in; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: .2in; min-height: 0; }
+.tree { flex: 0 0 2.6in; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: .2in; min-height: 0; }
 .col { display: flex; flex-direction: column; min-height: 0; }
 .col h3 { margin: 0 0 3px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
 .col-games { flex: 1; display: flex; flex-direction: column; justify-content: space-around; gap: 3px; min-height: 0; }
@@ -45,11 +44,15 @@
 .po-card-top span { font-weight: 400; flex: none; }
 .po-card .side { height: 17px; font-size: 13px; }
 
-.champion-box { border: 2px solid #000; padding: 4px 6px; display: flex; flex-direction: column; gap: 4px; }
+/* The playoff reads as a bracket: R1 and quarterfinal cards share rows, each semifinal sits between its two quarterfinals, and
+   the championship sits between the semifinals. The champion box hangs from the bottom so it does not push the final off center. */
+.col:last-child { position: relative; }
+.col:last-child .col-games { justify-content: center; }
+.champion-box { position: absolute; left: 0; right: 0; bottom: 0; border: 2px solid #000; padding: 3px 6px; display: flex; flex-direction: column; gap: 3px; background: #fff; }
 .champion { display: flex; align-items: flex-end; gap: 6px; font-size: 13px; }
 .champion i, .tiebreak-line { font-style: normal; font-weight: 700; border-bottom: 1px solid #000; min-height: 18px; }
 .champion i { flex: 1; }
-.tiebreak-text { font-size: 11px; line-height: 1.2; }
+.tiebreak-text { font-size: 10px; line-height: 1.2; }
 .tiebreak-line { display: block; width: .9in; }
 
 .sheet-foot { flex: 0 0 auto; font-size: 11px; }
@@ -57,5 +60,9 @@
 @media print {
     @page { size: letter landscape; margin: .25in; }
     .blank-toolbar { display: none !important; }
-    .sheet { border: 0; margin: 0; width: 10.5in; height: 8in; }
+    /* The print font is wider than the screen font: a smaller title keeps the round points on one line beside it. */
+    .sheet-head h1 { font-size: 20px; }
+    /* PrintLayout wraps the page in a .print-container with 20px of padding. Pull the sheet out by that much so it
+       starts at the page margin, and stop a hair short of the full 8in so rounding never adds a blank second page. */
+    .sheet { border: 0; margin: -20px; width: 10.5in; height: 7.95in; }
 }

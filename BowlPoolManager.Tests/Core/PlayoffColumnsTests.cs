@@ -4,8 +4,8 @@ using BowlPoolManager.Core.Helpers;
 
 namespace BowlPoolManager.Tests.Core
 {
-    // The printed form lists each round top to bottom by kickoff, the same order as fast paper entry (owner, 2026-11-25),
-    // so a paper sheet keys straight in. The blanks name their feeder game, so the cards need not sit beside it.
+    // The printed form is a bracket (owner, 2026-12-06): each round lists its games beside the game they feed, so a blank
+    // slot needs no "winner of" text and leaves room to write.
     public class PlayoffColumnsTests
     {
         private static BowlGame G(string id, TournamentRound round, string? next, int mins) =>
@@ -13,7 +13,7 @@ namespace BowlPoolManager.Tests.Core
                            StartTime = new DateTime(2026, 12, 20, 12, 0, 0, DateTimeKind.Utc).AddMinutes(mins) };
 
         [Fact]
-        public void Build_ShouldOrderEachRoundByKickoff_WhenTreeOrderDiffers()
+        public void Build_ShouldPlaceEachGameBesideTheGameItFeeds_WhenTreeOrderDiffersFromKickoff()
         {
             var ch = G("ch", TournamentRound.Championship, null, 500);
             var sfA = G("sfA", TournamentRound.SemiFinal, "ch", 300);
@@ -27,12 +27,12 @@ namespace BowlPoolManager.Tests.Core
 
             cols.Championship.Select(g => g.Id).Should().Equal("ch");
             cols.SemiFinals.Select(g => g.Id).Should().Equal("sfA", "sfB");
-            cols.Quarterfinals.Select(g => g.Id).Should().Equal("qf1", "qf2");
+            cols.Quarterfinals.Select(g => g.Id).Should().Equal("qf2", "qf1");
             cols.FirstRound.Select(g => g.Id).Should().Equal("r1a", "r1b");
         }
 
         [Fact]
-        public void Build_ShouldReadInFastEntryOrder_WhenColumnsAreReadLeftToRight()
+        public void Build_ShouldPutTheEarlierFeederFirst_WhenTwoGamesFeedOneGame()
         {
             var games = new[]
             {
@@ -42,9 +42,23 @@ namespace BowlPoolManager.Tests.Core
             };
 
             var cols = PlayoffColumns.Build(games);
-            var read = cols.FirstRound.Concat(cols.Quarterfinals).Concat(cols.SemiFinals).Concat(cols.Championship);
 
-            read.Select(g => g.Id).Should().Equal(GameOrder.ForEntry(games).Select(g => g.Id));
+            cols.Quarterfinals.Select(g => g.Id).Should().Equal("qf1", "qf2");
+            cols.FirstRound.Select(g => g.Id).Should().Equal("r1a", "r1b");
+        }
+
+        [Fact]
+        public void Build_ShouldKeepKickoffOrderAtTheEnd_WhenGamesAreNotLinked()
+        {
+            var ch = G("ch", TournamentRound.Championship, null, 500);
+            var sf = G("sf", TournamentRound.SemiFinal, "ch", 300);
+            var linked = G("linked", TournamentRound.QuarterFinal, "sf", 200);
+            var loose2 = G("loose2", TournamentRound.QuarterFinal, null, 120);
+            var loose1 = G("loose1", TournamentRound.QuarterFinal, null, 110);
+
+            var cols = PlayoffColumns.Build(new[] { loose2, ch, linked, sf, loose1 });
+
+            cols.Quarterfinals.Select(g => g.Id).Should().Equal("linked", "loose1", "loose2");
         }
 
         [Fact]

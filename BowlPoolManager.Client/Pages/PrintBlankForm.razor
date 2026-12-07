@@ -148,7 +148,7 @@ else
         {
             <div class="side">
                 <u class="@(slot.Checked ? "box on" : "box")"></u>
-                <span class="blank"><span class="written">@slot.Written</span>@if (slot.FeederBowl != null && slot.Written == null) {<small>winner, @slot.FeederBowl</small>}</span>
+                <span class="blank"><span class="written">@slot.Written</span></span>
             </div>
         }
     };
@@ -236,7 +236,7 @@ else
 
         poolGames = PoolGames.Of(currentPool, allSeasonGames);
 
-        // The shared order (same as fast paper entry): regular bowls by kickoff, then playoff games by kickoff.
+        // Regular bowls in the shared order (kickoff); the playoff games are laid out as a bracket by PlayoffColumns.
         standardGames = GameOrder.ForEntry(poolGames).Where(g => !g.IsPlayoff).ToList();
         columns = PlayoffColumns.Build(poolGames);
         titleText = PrintFormText.Title("BOWL MADNESS", currentPool, season);
