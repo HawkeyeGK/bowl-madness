@@ -226,7 +226,7 @@
 
     private record Section(string Title, List<BowlGame> Games);
 
-    // Owner rule (2026-11-25): non-playoff games by kickoff, then playoff games by kickoff (GameOrder, shared with print and paper entry).
+    // Owner rule (2026-11-25): non-playoff games by kickoff, then playoff games by kickoff (GameOrder.ForEntry; the printed form and paper entry use ForPaperForm).
     private IEnumerable<Section> Sections()
     {
         var ordered = GameOrder.ForEntry(games);

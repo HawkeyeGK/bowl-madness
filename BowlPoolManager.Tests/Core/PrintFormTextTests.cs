@@ -21,6 +21,15 @@ namespace BowlPoolManager.Tests.Core
         }
 
         [Fact]
+        public void TieBreakerLine_ShouldLeaveOutTheTeams_WhenTheTiebreakerGameHasNoTeamsYet()
+        {
+            var pool = new BowlPool { TieBreakerGameId = "ch" };
+            var games = new[] { Game("ch", "National Championship", "Winner of Orange Bowl", "TBD") };
+
+            PrintFormText.TieBreakerLine(pool, games).Should().Be("Tiebreaker: Total points in the National Championship");
+        }
+
+        [Fact]
         public void TieBreakerLine_ShouldFollowThePool_WhenPoolChanges()
         {
             var games = new[] { Game("g1", "Rose Bowl", "Ohio State", "Oregon"), Game("g2", "Citrus Bowl", "Iowa", "Tennessee") };

@@ -16,6 +16,10 @@ namespace BowlPoolManager.Core.Helpers
             var game = games.FirstOrDefault(g => string.Equals(g.Id, pool.TieBreakerGameId, StringComparison.OrdinalIgnoreCase));
             if (game == null) return null;
 
+            // A later-round game has no teams until its feeders finish; "Winner of ..." text would only crowd the sheet.
+            if (BracketSlots.IsPlaceholder(game.TeamHome) || BracketSlots.IsPlaceholder(game.TeamAway))
+                return $"Tiebreaker: Total points in the {game.BowlName}";
+
             return $"Tiebreaker: Total points in the {game.BowlName} ({game.TeamHome} vs {game.TeamAway})";
         }
 

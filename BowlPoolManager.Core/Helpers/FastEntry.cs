@@ -13,7 +13,7 @@ namespace BowlPoolManager.Core.Helpers
 
     /// <summary>
     /// Fast paper entry (prototype 4, owner decision 2026-11-25): the keyer types one digit per game, reading down the
-    /// printed form, in the order of <see cref="GameOrder"/>. 1 picks the team on the form's first line, 2 the team on
+    /// printed form, in the order of <see cref="GameOrder.ForPaperForm"/>. 1 picks the team on the form's first line, 2 the team on
     /// its second line, 0 leaves the game blank ("-" and space count as 0). A regular bowl lists the away team first; a
     /// playoff game lists its home team first (<see cref="BlankFormSlots.HomeOnTop"/>). A playoff team is only
     /// picked when the entry's own picks lead to it (<see cref="EntryPickRules"/>), the same rule the server applies.

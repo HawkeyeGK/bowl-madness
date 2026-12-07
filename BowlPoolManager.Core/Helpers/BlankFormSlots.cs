@@ -5,7 +5,7 @@ namespace BowlPoolManager.Core.Helpers
     /// <summary>One team line of a playoff game on the printed form.</summary>
     /// <param name="Team">A team set in advance, or null for a blank line.</param>
     /// <param name="Seed">The set team's playoff seed, when known.</param>
-    /// <param name="FeederBowl">For a blank line, the bowl whose winner fills it.</param>
+    /// <param name="FeederBowl">For a blank line, the bowl whose winner fills it (the printed sheet leaves the line empty).</param>
     /// <param name="Written">For a blank line on a printed entry, the entry's pick for the feeder game.</param>
     /// <param name="Checked">On a printed entry, true when the entry picked this line to win the game.</param>
     public sealed record FormSlot(string? Team, int? Seed, string? FeederBowl, string? Written, bool Checked)
@@ -33,7 +33,7 @@ namespace BowlPoolManager.Core.Helpers
 
         /// <summary>
         /// True when the printed form lists the home team first: a playoff game puts its home team (the higher seed) on
-        /// top, and a regular bowl lists the away team first. Fast paper entry reads the form in this order.
+        /// top, and a regular bowl lists the away team first. Within a game, fast paper entry reads the form in this order.
         /// </summary>
         public static bool HomeOnTop(BowlGame game) => game.IsPlayoff;
 

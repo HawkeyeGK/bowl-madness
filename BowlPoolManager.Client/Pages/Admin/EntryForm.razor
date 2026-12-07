@@ -19,7 +19,7 @@
 
 @*
     Release 2 group C: the admin entry screen and fast paper entry (prototype 4).
-    Games are listed in the same order as the printed blank form (GameOrder in Core). The keyer types one digit per
+    Games are listed in the same order as the printed blank form (GameOrder.ForPaperForm in Core). The keyer types one digit per
     game while reading down the paper: 1 = the team on the form's first line, 2 = the second line, 0 = blank. A regular
     bowl lists the away team first and a playoff game its home team (BlankFormSlots.HomeOnTop).
     Clicking a team in a row sets or fixes that one game. FastEntry in Core turns the digits into picks; this page only
@@ -385,10 +385,10 @@
         return allGames;
     }
 
-    // Same order as the printed blank form (GameOrder in Core). The digits are rebuilt from the entry's picks.
+    // Same order as the printed blank form (GameOrder.ForPaperForm in Core: bowls by kickoff, then the playoff bracket). The digits are rebuilt from the entry's picks.
     private void RebuildOrder()
     {
-        orderedGames = GameOrder.ForEntry(PoolGames());
+        orderedGames = GameOrder.ForPaperForm(PoolGames());
         paid = entry.IsPaid;
         ownerByLabel = users.GroupBy(OwnerLabel, StringComparer.OrdinalIgnoreCase).ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
         var account = string.IsNullOrEmpty(entry.UserId) ? null : users.FirstOrDefault(u => u.Id == entry.UserId);
